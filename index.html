@@ -7,35 +7,54 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Rock+Salt&family=EB+Garamond:wght@400;700&display=swap" rel="stylesheet">
 <style>
+:root {
+    --bg: #d3e9ff;
+    --bg-dot: #b3d5f7;
+    --card: #f4faff;
+    --tint: #e2f1ff;
+    --tint-2: #c2dffb;
+    --line: #8cbfee;
+    --accent: #2f8be6;
+    --accent-dark: #1b62b5;
+    --text: #32506d;
+    --muted: #5a82aa;
+    --shadow: #86b8e8;
+}
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     outline: 0;
 }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 a {
-    color: #cb416b;
+    color: var(--accent-dark);
     text-decoration: underline;
     word-break: break-word;
 }
 a:hover { opacity: 0.7; }
 body {
-    background: #f5f5ff;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
     overflow-x: hidden;
     font-family: 'VT323', monospace;
+    color: var(--text);
     padding-bottom: 44px;
 }
 .page-wrapper {
+    position: relative;
+    z-index: 2;
     max-width: 600px;
     margin: 0 auto;
     padding: 8px 12px 10px;
 }
 .header-bar {
-    background: #fef1f3;
-    border: 1.5px solid #cecdc6;
+    background: var(--tint);
+    border: 1.5px solid var(--line);
+    box-shadow: 3px 3px 0 var(--shadow);
     overflow: hidden;
     white-space: nowrap;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 .marquee {
     display: flex;
@@ -47,20 +66,21 @@ body {
     padding-right: 60px;
     font-family: 'VT323', monospace;
     font-size: 1.1em;
-    color: #6e6e6e;
+    color: var(--muted);
 }
 @keyframes marquee-scroll {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
 .main-card {
-    background: #ffffff;
-    border: 1.5px solid #cecdc6;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    box-shadow: 4px 4px 0 var(--shadow);
     padding: 10px 12px;
 }
 .title-band {
-    background: #fef1f3;
-    border: 1.5px solid #cecdc6;
+    background: linear-gradient(90deg, var(--tint-2), var(--tint));
+    border: 1.5px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -71,13 +91,13 @@ body {
 }
 .title-band .page-name {
     font-family: 'Rock Salt', cursive;
-    color: #6e6e6e;
+    color: var(--muted);
     font-size: 1em;
     letter-spacing: 0.04em;
 }
 .title-band .hate-label {
     font-family: 'EB Garamond', serif;
-    color: #cb416b;
+    color: var(--accent-dark);
     font-size: 1.3em;
     font-weight: 700;
 }
@@ -113,14 +133,14 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border: 2px solid #cecdc6;
+    border: 2px solid var(--line);
     display: block;
 }
 .badge {
     display: inline-block;
-    background: #fef1f3;
-    border: 1.5px solid #cecdc6;
-    color: #cb416b;
+    background: var(--tint);
+    border: 1.5px solid var(--line);
+    color: var(--accent-dark);
     font-family: 'VT323', monospace;
     font-size: 0.88em;
     padding: 3px 7px;
@@ -135,12 +155,11 @@ body {
     0%, 100% { opacity: 1; }
     50%       { opacity: 0; }
 }
-/* CLOCK BADGES — same box style, no blink */
 .clock-badge {
     display: block;
-    background: #fef1f3;
-    border: 1.5px solid #cecdc6;
-    color: #cb416b;
+    background: var(--tint);
+    border: 1.5px solid var(--line);
+    color: var(--accent-dark);
     font-family: 'VT323', monospace;
     font-size: 0.88em;
     padding: 3px 7px;
@@ -151,7 +170,7 @@ body {
 }
 .clock-badge .cb-label {
     display: block;
-    color: #999;
+    color: var(--muted);
     font-size: 0.78em;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -159,22 +178,23 @@ body {
 }
 .clock-badge .cb-time {
     display: block;
-    color: #cb416b;
+    color: var(--accent-dark);
     font-size: 1.05em;
     letter-spacing: 0.04em;
 }
 .win {
-    border: 1.5px solid #cb416b;
+    border: 1.5px solid var(--accent);
     font-family: 'VT323', monospace;
     font-size: 0.97em;
     background: #fff;
     margin-bottom: 8px;
     display: flex;
     flex-direction: column;
+    box-shadow: 2px 2px 0 var(--shadow);
 }
 .win:last-child { margin-bottom: 0; }
 .win-nav {
-    background: #cb416b;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
     color: #fff;
     display: flex;
     align-items: center;
@@ -189,12 +209,12 @@ body {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.55);
     display: inline-block;
 }
 .win-body {
     padding: 6px 10px;
-    color: #444;
+    color: var(--text);
     line-height: 1.7;
     word-break: break-word;
     display: flex;
@@ -205,9 +225,10 @@ body {
 .bottom-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    gap: 8px;
     margin-top: 8px;
 }
+.bottom-grid .win { margin-bottom: 0; }
 .project-square {
     display: flex;
     flex-direction: column;
@@ -217,7 +238,7 @@ body {
     width: 100%;
     height: auto;
     object-fit: contain;
-    border: 1px solid #cecdc6;
+    border: 1px solid var(--line);
     display: block;
     flex-shrink: 0;
 }
@@ -229,24 +250,82 @@ body {
     padding: 3px 6px;
     flex: 1;
 }
+.side {
+    position: fixed;
+    top: 0;
+    bottom: 40px;
+    width: 60px;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    display: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.side-left { left: max(8px, calc(50% - 300px - 100px)); }
+.side-right { right: max(8px, calc(50% - 300px - 100px)); }
+.side-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px 0;
+    animation: side-up 28s linear infinite;
+}
+.side-right .side-track { animation-name: side-down; }
+@keyframes side-up {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+@keyframes side-down {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+}
+.shape {
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+}
+.shape.circle { border-radius: 50%; }
+.shape.fill { background: var(--accent); }
+.shape.soft { background: var(--tint-2); }
+.bubble {
+    position: fixed;
+    z-index: 1;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: rgba(255,255,255,0.5);
+    pointer-events: none;
+    display: none;
+    animation: bob 6s ease-in-out infinite;
+}
+.b1 { width: 22px; height: 22px; top: 18%; left: 4%; animation-delay: 0s; }
+.b2 { width: 14px; height: 14px; top: 62%; left: 9%; animation-delay: 1.5s; }
+.b3 { width: 26px; height: 26px; top: 30%; right: 5%; animation-delay: 0.8s; }
+.b4 { width: 12px; height: 12px; top: 76%; right: 10%; animation-delay: 2.4s; }
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+}
 .taskbar {
     position: fixed;
     bottom: 0; left: 0; right: 0;
     height: 40px;
-    background: #e8e0e4;
-    border-top: 2px solid #cecdc6;
+    background: #bcdaf7;
+    border-top: 2px solid var(--line);
     display: flex;
     align-items: center;
     padding: 0 6px;
     gap: 6px;
     z-index: 9999;
     font-family: 'VT323', monospace;
-    box-shadow: 0 -2px 6px rgba(0,0,0,0.08);
+    box-shadow: 0 -2px 6px rgba(27,98,181,0.15);
 }
 .taskbar-start {
-    background: #cb416b;
+    background: var(--accent);
     color: #fff;
-    border: 1.5px solid #a03050;
+    border: 1.5px solid var(--accent-dark);
     padding: 2px 10px;
     font-family: 'Rock Salt', cursive;
     font-size: 0.65em;
@@ -259,11 +338,11 @@ body {
     flex-shrink: 0;
     user-select: none;
 }
-.taskbar-start:hover { background: #a03050; }
+.taskbar-start:hover { background: var(--accent-dark); }
 .taskbar-divider {
     width: 1.5px;
     height: 24px;
-    background: #cecdc6;
+    background: var(--line);
     flex-shrink: 0;
 }
 .taskbar-tasks {
@@ -273,9 +352,9 @@ body {
     overflow: hidden;
 }
 .taskbar-task {
-    background: #fef1f3;
-    border: 1.5px solid #cecdc6;
-    color: #6e6e6e;
+    background: var(--tint);
+    border: 1.5px solid var(--line);
+    color: var(--muted);
     padding: 2px 8px;
     font-size: 0.95em;
     cursor: pointer;
@@ -287,12 +366,12 @@ body {
     font-family: 'VT323', monospace;
     flex-shrink: 0;
 }
-.taskbar-task:hover { background: #cb416b; color: #fff; border-color: #cb416b; }
-.taskbar-task.active { background: #fff; border-color: #cb416b; color: #cb416b; }
+.taskbar-task:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.taskbar-task.active { background: #fff; border-color: var(--accent); color: var(--accent-dark); }
 .taskbar-clock {
-    background: #fef1f3;
-    border: 1.5px solid #cecdc6;
-    color: #444;
+    background: var(--tint);
+    border: 1.5px solid var(--line);
+    color: var(--text);
     padding: 2px 8px;
     font-size: 1.1em;
     height: 28px;
@@ -302,23 +381,22 @@ body {
     letter-spacing: 0.05em;
     white-space: nowrap;
 }
-/* START MENU */
 .start-menu {
     position: fixed;
     bottom: 42px;
     left: 6px;
     width: 180px;
-    background: #fef1f3;
-    border: 1.5px solid #cecdc6;
+    background: var(--tint);
+    border: 1.5px solid var(--line);
     z-index: 10000;
     display: none;
     flex-direction: column;
     font-family: 'VT323', monospace;
-    box-shadow: 2px -2px 8px rgba(0,0,0,0.1);
+    box-shadow: 3px -3px 0 var(--shadow);
 }
 .start-menu.open { display: flex; }
 .start-menu-header {
-    background: #cb416b;
+    background: var(--accent);
     color: #fff;
     padding: 4px 10px;
     font-family: 'Rock Salt', cursive;
@@ -327,26 +405,72 @@ body {
 }
 .start-menu-item {
     padding: 5px 12px;
-    color: #444;
+    color: var(--text);
     font-size: 1em;
     cursor: pointer;
-    border-bottom: 1px solid #e8e0e4;
+    border-bottom: 1px solid var(--tint-2);
     display: flex;
     align-items: center;
     gap: 7px;
     text-decoration: none;
 }
-.start-menu-item:hover { background: #cb416b; color: #fff; }
+.start-menu-item:hover { background: var(--accent); color: #fff; opacity: 1; }
 .start-menu-item:last-child { border-bottom: none; }
+@media (min-width: 880px) {
+    .side, .bubble { display: block; }
+}
 @media (max-width: 420px) {
     .top-section { grid-template-columns: 1fr; }
     .avatar-wrap { width: 80px; height: 80px; }
     .bottom-grid { grid-template-columns: 1fr; }
     .taskbar-tasks { display: none; }
 }
+@media (prefers-reduced-motion: reduce) {
+    .marquee, .side-track, .bubble, .avatar-wrap, .badge { animation: none; }
+    html { scroll-behavior: auto; }
+}
 </style>
 </head>
 <body>
+
+<div class="side side-left" aria-hidden="true">
+    <div class="side-track">
+        <span class="shape circle fill"></span>
+        <span class="shape soft"></span>
+        <span class="shape circle"></span>
+        <span class="shape fill"></span>
+        <span class="shape circle soft"></span>
+        <span class="shape"></span>
+        <span class="shape circle fill"></span>
+        <span class="shape soft"></span>
+        <span class="shape circle"></span>
+        <span class="shape fill"></span>
+        <span class="shape circle soft"></span>
+        <span class="shape"></span>
+    </div>
+</div>
+
+<div class="side side-right" aria-hidden="true">
+    <div class="side-track">
+        <span class="shape soft"></span>
+        <span class="shape circle"></span>
+        <span class="shape fill"></span>
+        <span class="shape circle soft"></span>
+        <span class="shape"></span>
+        <span class="shape circle fill"></span>
+        <span class="shape soft"></span>
+        <span class="shape circle"></span>
+        <span class="shape fill"></span>
+        <span class="shape circle soft"></span>
+        <span class="shape"></span>
+        <span class="shape circle fill"></span>
+    </div>
+</div>
+
+<span class="bubble b1" aria-hidden="true"></span>
+<span class="bubble b2" aria-hidden="true"></span>
+<span class="bubble b3" aria-hidden="true"></span>
+<span class="bubble b4" aria-hidden="true"></span>
 
 <div class="start-menu" id="startMenu">
     <div class="start-menu-header">NC970</div>
@@ -483,9 +607,9 @@ body {
     </button>
     <div class="taskbar-divider"></div>
     <div class="taskbar-tasks">
-        <div class="taskbar-task active" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">► about</div>
-        <div class="taskbar-task" onclick="document.getElementById('socials').scrollIntoView({behavior:'smooth'})">► socials</div>
-        <div class="taskbar-task" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">► projects</div>
+        <div class="taskbar-task active" data-target="about">► about</div>
+        <div class="taskbar-task" data-target="socials">► socials</div>
+        <div class="taskbar-task" data-target="projects">► projects</div>
     </div>
     <div class="taskbar-divider"></div>
     <div class="taskbar-clock" id="taskbarClock">--:--</div>
@@ -504,6 +628,13 @@ const startMenu = document.getElementById('startMenu');
 startBtn.addEventListener('click', e => { e.stopPropagation(); startMenu.classList.toggle('open'); });
 document.addEventListener('click', e => { if (!startMenu.contains(e.target)) startMenu.classList.remove('open'); });
 startMenu.querySelectorAll('.start-menu-item').forEach(i => i.addEventListener('click', () => startMenu.classList.remove('open')));
+
+const tasks = document.querySelectorAll('.taskbar-task');
+tasks.forEach(t => t.addEventListener('click', () => {
+    const el = document.getElementById(t.dataset.target);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    tasks.forEach(x => x.classList.toggle('active', x === t));
+}));
 
 const MY_TZ     = 'America/Cayman';
 const visitorTZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local'; } catch(e) { return 'Local'; } })();
